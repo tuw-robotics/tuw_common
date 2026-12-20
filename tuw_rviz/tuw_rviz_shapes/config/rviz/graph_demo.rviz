@@ -48,25 +48,16 @@ Visualization Manager:
       Plane Cell Count: 10
       Reference Frame: <Fixed Frame>
       Value: true
-    - Alpha: 1
-      Axes Length: 1
-      Axes Radius: 0.10000000149011612
-      Class: tuw_object_rviz_plugins/ShapeArray
-      Color: 255; 25; 0
+    - Class: tuw_graph/Graph
       Enabled: true
-      Head Length: 0.30000001192092896
-      Head Radius: 0.10000000149011612
-      Name: ShapeArray
-      Shaft Length: 1
-      Shaft Radius: 0.05000000074505806
-      Shape: Arrow
+      Name: Graph
       Topic:
         Depth: 5
         Durability Policy: Volatile
         Filter size: 10
         History Policy: Keep Last
         Reliability Policy: Reliable
-        Value: /shapes_transformed
+        Value: /graph
       Value: true
   Enabled: true
   Global Options:

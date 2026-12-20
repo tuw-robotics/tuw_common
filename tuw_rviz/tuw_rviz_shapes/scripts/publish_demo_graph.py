@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """
-Publishes a sample tuw_graph_msgs/Graph on the topic graph for the RViz2 display Graph.
+Demo node: publishes a demo tuw_graph_msgs/Graph on the topic graph for the RViz2 display Graph.
 
 The graph has six nodes and seven directed edges; each edge has a path through intermediate points.
+It is published in the frame map, every 0.1 s while someone subscribes.
 Usage:
-  python3 PublishGraph.py
-  rviz2  (add the display tuw_graph/Graph, topic graph, fixed frame map)
+  ros2 run tuw_rviz_shapes publish_demo_graph.py
+  rviz2 -d $(ros2 pkg prefix tuw_rviz_shapes)/share/tuw_rviz_shapes/config/rviz/graph_demo.rviz
 """
 
 from geometry_msgs.msg import Pose
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from rclpy.signals import SignalHandlerOptions
 from tuw_graph_msgs.msg import Edge, Graph
 from tuw_graph_msgs.msg import Node as GraphNode
 
@@ -65,10 +68,10 @@ def create_graph():
     return graph
 
 
-class PublishGraph(Node):
+class PublishDemoGraph(Node):
 
     def __init__(self):
-        super().__init__('publish_graph_sample')
+        super().__init__('publish_demo_graph')
         self.publisher = self.create_publisher(Graph, 'graph', 10)
         self.graph = create_graph()
         self.timer = self.create_timer(0.1, self.publish_graph)
@@ -82,11 +85,16 @@ class PublishGraph(Node):
 
 
 def main(args=None):
-    rclpy.init(args=args)
-    node = PublishGraph()
-    rclpy.spin(node)
-    node.destroy_node()
-    rclpy.shutdown()
+    # Ctrl-C (also from ros2 launch) as KeyboardInterrupt, for a clean shutdown
+    rclpy.init(args=args, signal_handler_options=SignalHandlerOptions.NO)
+    node = PublishDemoGraph()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
 
 
 if __name__ == '__main__':

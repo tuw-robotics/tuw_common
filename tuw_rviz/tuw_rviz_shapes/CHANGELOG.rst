@@ -6,7 +6,9 @@ Changelog for package tuw_rviz_shapes
 ------------------
 * moved into the multi-package repository tuw_common (former folder tuw_rviz of tuw_robotics)
 * Qt6 with Qt5 fallback, the Qt version of rviz_common (Qt6 on lyrical and rolling)
-* sample PublishGraph.py for the current tuw_graph_msgs/Graph (nodes and edges)
+* demo node scripts/publish_demo_graph.py (former samples/PublishGraph.py) for the current tuw_graph_msgs/Graph
+  (nodes and edges), installed; RViz2 configs in config/rviz (graph_demo.rviz new, shape_array.rviz with the
+  current class name), installed; launch/demo.launch.py starts the demo node and rviz2; README
 * LICENSE file in the package
 * Contributors: Markus Bader
 

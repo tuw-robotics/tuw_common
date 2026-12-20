@@ -93,8 +93,8 @@ only `/opt/ros/lyrical` sourced:
 Fixed: Qt6 with Qt5 fallback in `tuw_rviz_shapes`; metapackage `tuw_common`; license identifiers and LICENSE files;
 version 1.0.0 (above the released 0.1.4 / 0.2.6) with CHANGELOG entries (and three changelog headers that named the
 wrong package); `gtest_vendor` no longer a runtime dependency of `tuw_geometry`; `cmake_minimum_required` 3.10;
-sample `PublishGraph.py` rewritten for the current `tuw_graph_msgs/Graph` (the old one used `Vertex`, which no longer
-exists); URLs and descriptions in every `package.xml`.
+demo node `scripts/publish_demo_graph.py` (former `samples/PublishGraph.py`) rewritten for the current
+`tuw_graph_msgs/Graph` (the old one used `Vertex`, which no longer exists) and installed; URLs and descriptions in every `package.xml`.
 
 Still open before the release:
 

@@ -108,8 +108,13 @@ install(
 )
 
 install(
-  DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/icons"
-  DESTINATION "share/${PROJECT_NAME}"
+  DIRECTORY icons config launch
+  DESTINATION share/${PROJECT_NAME}
+)
+
+# demo node: ros2 run tuw_rviz_shapes publish_demo_graph.py
+install(PROGRAMS scripts/publish_demo_graph.py
+  DESTINATION lib/${PROJECT_NAME}
 )
 
 if(BUILD_TESTING)
