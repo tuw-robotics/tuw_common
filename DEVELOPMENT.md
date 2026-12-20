@@ -64,7 +64,8 @@ Naming rules:
 | `rolling-devel` | development branch (GitHub default branch); merged into `lyrical` and `rolling` |
 | `humble-devel`, `jazzy-devel` | optional, only if that distribution needs different code; merged into its release branch |
 
-So far `lyrical` (release, tag `1.0.0`) and `rolling-devel` exist; the other distributions follow.
+So far `lyrical` (release, tag `1.0.0`), `rolling` (release, same code as `lyrical`) and `rolling-devel` exist;
+humble and jazzy follow.
 
 ## Origin of the packages
 
@@ -106,4 +107,6 @@ Still open before the release:
 - `ros2-gbp/tuw_common-release` (ros2-gbp PR #1226).
 - bloom: `bloom-release --new-track --rosdistro lyrical --track lyrical tuw_common`; in the bloom PR remove the
   rosdistro entries `tuw_geometry` and `tuw_msgs` for lyrical (otherwise 11 packages come from two repositories).
-- Not checked yet: humble, jazzy and rolling (Qt5 build path of `tuw_rviz_shapes` on humble/jazzy).
+- rolling: branch `rolling` has the same code as `lyrical`; bloom like lyrical with `--rosdistro rolling --track rolling`.
+  Not yet built against rolling itself (only lyrical is installed here).
+- Not checked yet: humble and jazzy (Qt5 build path of `tuw_rviz_shapes`).
