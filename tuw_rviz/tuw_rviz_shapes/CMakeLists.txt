@@ -6,7 +6,6 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
 endif()
 
 # find dependencies
-find_package(Qt5 REQUIRED COMPONENTS Widgets Core)
 find_package(yaml_cpp_vendor REQUIRED)
 find_package(ament_cmake REQUIRED)
 find_package(rcpputils)
@@ -18,19 +17,23 @@ find_package(rviz_common REQUIRED)
 find_package(rviz_default_plugins REQUIRED)
 find_package(rviz_rendering REQUIRED)
 
+# use the Qt version rviz_common was built with: Qt6 (lyrical, rolling), Qt5 (humble, jazzy)
+find_package(Qt6 QUIET COMPONENTS Widgets)
+if(Qt6_FOUND)
+  set(QT_WIDGETS Qt6::Widgets)
+else()
+  find_package(Qt5 REQUIRED COMPONENTS Widgets)
+  set(QT_WIDGETS Qt5::Widgets)
+endif()
+
 ## This setting causes Qt's "MOC" generation to happen automatically, which is required for
-## Qt's signal/slot connections to work.
+## Qt's signal/slot connections to work. The headers with Q_OBJECT are listed in add_library.
 set(CMAKE_AUTOMOC ON)
 
-
 set(tuw_rviz_headers_to_moc
-include/tuw_shape_array/shape_array_display.hpp
-include/tuw_graph/graph_display.hpp
+  include/tuw_shape_array/shape_array_display.hpp
+  include/tuw_graph/graph_display.hpp
 )
-
-foreach(header "${tuw_rviz_headers_to_moc}")
-  qt5_wrap_cpp(tuw_rviz_moc_files "${header}")
-endforeach()
 
 ## Here we specify the list of source files.
 ## The generated MOC files are included automatically as headers.
@@ -42,17 +45,17 @@ src/tuw_graph/graph_display_selection_handler.cpp
 )
 
 add_library(${PROJECT_NAME} SHARED
-  ${tuw_rviz_moc_files}
+  ${tuw_rviz_headers_to_moc}
   ${tuw_rviz_source_files}
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include/${PROJECT_NAME}>
-  ${Qt5Widgets_INCLUDE_DIRS}
 )
 
 target_link_libraries(${PROJECT_NAME} PUBLIC
+  ${QT_WIDGETS}
   rviz_ogre_vendor::OgreMain
   rviz_ogre_vendor::OgreOverlay
   rviz_common::rviz_common
