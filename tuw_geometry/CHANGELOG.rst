@@ -2,6 +2,12 @@
 Changelog for package tuw_geometry
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+1.0.0 (2026-12-20)
+------------------
+* moved into the multi-package repository tuw_common (former repository tuw_geometry)
+* gtest only as test dependency (ament_cmake_gtest), no gtest_vendor dependency
+* Contributors: Markus Bader
+
 0.1.4 (2025-06-01)
 ------------------
 * ament_target_dependencies replaced by target_link_libraries

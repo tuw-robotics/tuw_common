@@ -2,6 +2,13 @@
 Changelog for package tuw_object_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+1.0.0 (2026-12-20)
+------------------
+* moved into the multi-package repository tuw_common (former repository tuw_msgs)
+* license identifier BSD-3-Clause, LICENSE file in the package
+* cmake_minimum_required 3.10
+* Contributors: Markus Bader
+
 0.2.6 (2025-05-30)
 ------------------
 * Merge pull request `#4 <https://github.com/tuw-robotics/tuw_msgs/issues/4>`_ from ahcorde/ahcorde/rolling/replace_ament_target_dependencies
