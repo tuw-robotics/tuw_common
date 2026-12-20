@@ -1,5 +1,34 @@
 # Development notes
 
+## Idea
+
+`tuw_common` bundles the common packages of TU Wien Robotics in **one** repository with **one** release, instead of
+three separate repositories:
+
+| Former repository | Indexed in rosdistro (2026-12) | Release repository |
+|---|---|---|
+| [tuw_geometry](https://github.com/tuw-robotics/tuw_geometry) | humble, jazzy, lyrical, rolling (0.1.4) | `ros2-gbp/tuw_geometry-release` |
+| [tuw_msgs](https://github.com/tuw-robotics/tuw_msgs) | humble, jazzy, lyrical, rolling (0.2.6) | `ros2-gbp/tuw_msgs-release` |
+| [tuw_rviz_plugins](https://github.com/tuw-robotics/tuw_rviz_plugins) | not indexed | `ros2-gbp/tuw_rviz_plugins-release` (unused) |
+
+The rosdistro entry `tuw_common` (release repository `ros2-gbp/tuw_common-release`) replaces the entries
+`tuw_geometry` and `tuw_msgs`, not only for the current distributions but **also backwards for the previous ROS 2
+releases that are still active**: humble, jazzy, lyrical and rolling (kilted is end-of-life). For each of them
+`tuw_common` gets its own branch pair (`<distro>` and `<distro>-devel`).
+
+What this means:
+
+- **Package names stay the same** (`tuw_geometry`, `tuw_msgs`, `tuw_object_msgs`, ...). Only the repository that
+  releases them changes, so packages and users depending on them need no change.
+- The version of every package must be **higher than the version released so far** (tuw_geometry 0.1.4,
+  tuw_msgs 0.2.6), so that `apt upgrade` installs the new packages: one common version for all packages,
+  e.g. 1.0.0.
+- In each distribution, the bloom PR for `tuw_common` also removes the entries `tuw_geometry` and `tuw_msgs`
+  (the same way as `marker_msgs` for tuw_marker), so no package is released from two repositories.
+- The code must build on every distribution: e.g. RViz2 is Qt5 on humble and jazzy, but Qt6 on lyrical and
+  rolling, so the rviz plugins need to support both (`find_package(Qt6 QUIET ...)` with Qt5 as fallback).
+- After the first release in all distributions, the old repositories and their release repositories are archived.
+
 ## Build
 
 ```bash
@@ -14,8 +43,10 @@ colcon build --packages-up-to tuw_common   # all packages, tuw_common is the met
 
 | Branch | Use |
 |---|---|
-| `lyrical`, `rolling` | release branches, released with bloom for the ROS 2 distribution of the same name |
-| `lyrical-devel`, `rolling-devel` | development; changes are made here and then merged into the release branches |
+| `humble`, `jazzy`, `lyrical`, `rolling` | release branches, released with bloom for the ROS 2 distribution of the same name |
+| `humble-devel`, `jazzy-devel`, `lyrical-devel`, `rolling-devel` | development; changes are made here and then merged into the release branches |
+
+Only `lyrical-devel` exists so far; the other branches follow.
 
 ## Origin of the packages
 
