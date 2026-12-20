@@ -41,10 +41,22 @@ colcon build --packages-up-to tuw_common   # all packages, tuw_common is the met
 
 ## Branches
 
+Naming rules:
+
+- **Release branch = name of the ROS 2 distribution** as it is used in the
+  [rosdistro](https://github.com/ros/rosdistro) index (`index-v4.yaml`) and its folder (`<distro>/distribution.yaml`):
+  `humble`, `jazzy`, `lyrical`, `rolling`. The rosdistro entry of `tuw_common` points to this branch for each
+  distribution (`source` and `doc` version, and the bloom track with "Upstream Devel Branch").
+- **Development branch = release branch + `-devel`**, only if one is used for that distribution:
+  `humble-devel`, `jazzy-devel`, `lyrical-devel`, `rolling-devel`. Changes are made there, tested, and then merged
+  into the release branch of the same distribution.
+- No other names for distribution branches (no `ros2`, `master`, `main`): from the branch name alone it must be clear
+  which ROS 2 distribution it builds for.
+
 | Branch | Use |
 |---|---|
-| `humble`, `jazzy`, `lyrical`, `rolling` | release branches, released with bloom for the ROS 2 distribution of the same name |
-| `humble-devel`, `jazzy-devel`, `lyrical-devel`, `rolling-devel` | development; changes are made here and then merged into the release branches |
+| `humble`, `jazzy`, `lyrical`, `rolling` | release branches, indexed in rosdistro and released with bloom for the distribution of the same name |
+| `humble-devel`, `jazzy-devel`, `lyrical-devel`, `rolling-devel` | optional development branches; merged into the release branch of the same distribution |
 
 Only `lyrical-devel` exists so far; the other branches follow.
 
