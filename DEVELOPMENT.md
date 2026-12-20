@@ -49,17 +49,22 @@ Naming rules:
   `humble`, `jazzy`, `lyrical`, `rolling`. The rosdistro entry of `tuw_common` points to this branch for each
   distribution (`source` and `doc` version, and the bloom track with "Upstream Devel Branch").
 - **Development branch = release branch + `-devel`**, only if one is used for that distribution:
-  `humble-devel`, `jazzy-devel`, `lyrical-devel`, `rolling-devel`. Changes are made there, tested, and then merged
-  into the release branch of the same distribution.
+  `humble-devel`, `jazzy-devel`, `rolling-devel`. Changes are made there, tested, and then merged into the release
+  branch of the same distribution.
+- **`rolling-devel` is the shared development branch** for all distributions whose code does not differ from
+  rolling (currently `lyrical` and `rolling`): changes are made on `rolling-devel` and merged into `lyrical` and
+  `rolling`. A separate `<distro>-devel` branch is created only when a distribution needs different code
+  (e.g. `humble-devel` or `jazzy-devel`).
 - No other names for distribution branches (no `ros2`, `master`, `main`): from the branch name alone it must be clear
   which ROS 2 distribution it builds for.
 
 | Branch | Use |
 |---|---|
 | `humble`, `jazzy`, `lyrical`, `rolling` | release branches, indexed in rosdistro and released with bloom for the distribution of the same name |
-| `humble-devel`, `jazzy-devel`, `lyrical-devel`, `rolling-devel` | optional development branches; merged into the release branch of the same distribution |
+| `rolling-devel` | development branch (GitHub default branch); merged into `lyrical` and `rolling` |
+| `humble-devel`, `jazzy-devel` | optional, only if that distribution needs different code; merged into its release branch |
 
-So far `lyrical` (release, tag `1.0.0`) and `lyrical-devel` exist; the other distributions follow.
+So far `lyrical` (release, tag `1.0.0`) and `rolling-devel` exist; the other distributions follow.
 
 ## Origin of the packages
 
