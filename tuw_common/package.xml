@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>tuw_common</name>
+  <version>1.0.0</version>
+  <description>Metapackage of the tuw_common repository: common ROS 2 packages of TU Wien Robotics, the geometry library tuw_geometry, the message packages of tuw_msgs and the RViz2 plugins tuw_rviz_shapes</description>
+  <maintainer email="markus.bader@tuwien.ac.at">Markus Bader</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <url type="repository">https://github.com/tuw-robotics/tuw_common</url>
+  <url type="bugtracker">https://github.com/tuw-robotics/tuw_common/issues</url>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- metapackage: all packages of the repository -->
+  <exec_depend>tuw_airskin_msgs</exec_depend>
+  <exec_depend>tuw_geo_msgs</exec_depend>
+  <exec_depend>tuw_geometry</exec_depend>
+  <exec_depend>tuw_geometry_msgs</exec_depend>
+  <exec_depend>tuw_graph_msgs</exec_depend>
+  <exec_depend>tuw_msgs</exec_depend>
+  <exec_depend>tuw_multi_robot_msgs</exec_depend>
+  <exec_depend>tuw_nav_msgs</exec_depend>
+  <exec_depend>tuw_object_map_msgs</exec_depend>
+  <exec_depend>tuw_object_msgs</exec_depend>
+  <exec_depend>tuw_rviz_shapes</exec_depend>
+  <exec_depend>tuw_std_msgs</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
