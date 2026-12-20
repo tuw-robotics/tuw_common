@@ -32,23 +32,6 @@ all other packages.
 | `tuw_object_rviz_plugins` | RViz2 display `ShapeArray` for `tuw_object_msgs` | tuw_rviz_plugins |
 | `tuw_pose_rviz_plugins` | RViz2 display `Pose` | tuw_rviz_plugins |
 
-## Build
-
-```bash
-cd ~/ros2_ws/src
-git clone -b lyrical https://github.com/tuw-robotics/tuw_common.git
-cd ~/ros2_ws
-rosdep install --from-paths src --ignore-src -y
-colcon build --packages-up-to tuw_common   # all packages, tuw_common is the metapackage
-```
-
-## Branches
-
-| Branch | Use |
-|---|---|
-| `lyrical`, `rolling` | release branches, released with bloom for the ROS 2 distribution of the same name |
-| `lyrical-devel`, `rolling-devel` | development; changes are made here and then merged into the release branches |
-
 ## License
 
 BSD-3-Clause, see the `LICENSE` file of each package.
