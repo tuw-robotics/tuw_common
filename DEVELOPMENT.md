@@ -59,7 +59,7 @@ Naming rules:
 | `humble`, `jazzy`, `lyrical`, `rolling` | release branches, indexed in rosdistro and released with bloom for the distribution of the same name |
 | `humble-devel`, `jazzy-devel`, `lyrical-devel`, `rolling-devel` | optional development branches; merged into the release branch of the same distribution |
 
-Only `lyrical-devel` exists so far; the other branches follow.
+So far `lyrical` (release, tag `1.0.0`) and `lyrical-devel` exist; the other distributions follow.
 
 ## Origin of the packages
 
@@ -98,8 +98,7 @@ demo node `scripts/publish_demo_graph.py` (former `samples/PublishGraph.py`) rew
 
 Still open before the release:
 
-- Branch `lyrical` (from `lyrical-devel`) and tag `1.0.0` on it.
-- `ros2-gbp/tuw_common-release` (ros2-gbp PR #1225).
+- `ros2-gbp/tuw_common-release` (ros2-gbp PR #1226).
 - bloom: `bloom-release --new-track --rosdistro lyrical --track lyrical tuw_common`; in the bloom PR remove the
   rosdistro entries `tuw_geometry` and `tuw_msgs` for lyrical (otherwise 11 packages come from two repositories).
 - Not checked yet: humble, jazzy and rolling (Qt5 build path of `tuw_rviz_shapes` on humble/jazzy).
