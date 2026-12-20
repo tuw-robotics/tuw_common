@@ -9,7 +9,8 @@ three separate repositories:
 |---|---|---|
 | [tuw_geometry](https://github.com/tuw-robotics/tuw_geometry) | humble, jazzy, lyrical, rolling (0.1.4) | `ros2-gbp/tuw_geometry-release` |
 | [tuw_msgs](https://github.com/tuw-robotics/tuw_msgs) | humble, jazzy, lyrical, rolling (0.2.6) | `ros2-gbp/tuw_msgs-release` |
-| [tuw_rviz_plugins](https://github.com/tuw-robotics/tuw_rviz_plugins) | not indexed | `ros2-gbp/tuw_rviz_plugins-release` (unused) |
+| [tuw_robotics](https://github.com/tuw-robotics/tuw_robotics), folder `tuw_rviz/` (`tuw_rviz_shapes`) | not released (tuw_robotics is doc/source only) | — |
+| [tuw_rviz_plugins](https://github.com/tuw-robotics/tuw_rviz_plugins) (2024, superseded by `tuw_rviz_shapes`, not copied) | not indexed | `ros2-gbp/tuw_rviz_plugins-release` (unused) |
 
 The rosdistro entry `tuw_common` (release repository `ros2-gbp/tuw_common-release`) replaces the entries
 `tuw_geometry` and `tuw_msgs`, not only for the current distributions but **also backwards for the previous ROS 2
@@ -68,6 +69,7 @@ The packages were copied without git history from the former repositories (2026-
 |---|---|---|
 | `tuw_geometry/` | [tuw_geometry](https://github.com/tuw-robotics/tuw_geometry) branch `lyrical` | `66f5249` (2026-08-13), contains `ros2` and `ros2-devel` |
 | `tuw_msgs/` | [tuw_msgs](https://github.com/tuw-robotics/tuw_msgs) branch `ros2` | `ff4d1fe` (2026-11-19), released 0.2.6 plus dependency fixes |
+| `tuw_rviz/` | [tuw_robotics](https://github.com/tuw-robotics/tuw_robotics) branch `lyrical-devel`, folder `tuw_rviz/` | `805a718` (2026-12-20), package `tuw_rviz_shapes`; removed from tuw_robotics |
 
 Not copied: 3 commits of `tuw_msgs` `ros2-devel` that are not in `ros2` (`66688af` line2 added, `a349b46` files
 renamed, `d31cbd3` optional supportpoints): new messages `Line2d`, `Line2dWithCovariance`,
@@ -75,9 +77,9 @@ renamed, `d31cbd3` optional supportpoints): new messages `Line2d`, `Line2dWithCo
 
 ## Open points before the first release
 
-- Copy `tuw_rviz_plugins`; check Qt: lyrical rviz is Qt6, a Qt5 plugin builds but does not load.
+- `tuw_rviz_shapes`: Qt6 support (it uses `find_package(Qt5 ...)` and `qtbase5-dev`; lyrical rviz is Qt6, the plugin
+  builds but does not load); flake8 in `samples/PublishGraph.py`.
 - Metapackage `tuw_common` depending on all packages.
 - One common version for all packages (bloom aborts otherwise) and a `CHANGELOG.rst` in each package.
 - `<license>BSD</license>` in 9 `tuw_msgs` packages is no SPDX identifier: use `BSD-3-Clause`.
 - `tuw_geometry`: `gtest_vendor` is a `<depend>` but only needed for the tests.
-- Package descriptions: the rviz plugin packages have "TODO: Package description".

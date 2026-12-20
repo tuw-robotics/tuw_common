@@ -7,7 +7,8 @@ all other packages.
 > [!NOTE]
 > **Work in progress.** This repository replaces the separate repositories
 > [tuw_geometry](https://github.com/tuw-robotics/tuw_geometry), [tuw_msgs](https://github.com/tuw-robotics/tuw_msgs)
-> and [tuw_rviz_plugins](https://github.com/tuw-robotics/tuw_rviz_plugins). Their packages are being moved here;
+> and the RViz2 plugins of [tuw_robotics](https://github.com/tuw-robotics/tuw_robotics) (`tuw_rviz/`).
+> Their packages are being moved here;
 > until the first release of `tuw_common`, use the old repositories.
 
 ## Packages
@@ -26,11 +27,7 @@ all other packages.
 | `tuw_object_map_msgs` | Maps of objects with geo points, GeoJSON export and the service `GetObjects` | tuw_msgs |
 | `tuw_object_msgs` | Objects, object detections, shapes (with covariance) and the service `GetShapeArray` | tuw_msgs |
 | `tuw_std_msgs` | Parameters (name/value) and the service `GetParameterFloat64` | tuw_msgs |
-| `tuw_graph_rviz_plugins` | RViz2 display `Graph` for `tuw_graph_msgs` | tuw_rviz_plugins |
-| `tuw_multi_robot_rviz_plugins` | RViz2 display `Graph` for `tuw_multi_robot_msgs` | tuw_rviz_plugins |
-| `tuw_object_map_rviz_plugins` | RViz2 display `ObjectMap` for `tuw_object_map_msgs` | tuw_rviz_plugins |
-| `tuw_object_rviz_plugins` | RViz2 display `ShapeArray` for `tuw_object_msgs` | tuw_rviz_plugins |
-| `tuw_pose_rviz_plugins` | RViz2 display `Pose` | tuw_rviz_plugins |
+| `tuw_rviz_shapes` | RViz2 displays `ShapeArray` (`tuw_object_msgs`) and `Graph` (`tuw_graph_msgs`) | tuw_robotics (`tuw_rviz/`) |
 
 ## License
 
