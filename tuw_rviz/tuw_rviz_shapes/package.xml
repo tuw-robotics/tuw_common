@@ -3,9 +3,12 @@
 <package format="3">
   <name>tuw_rviz_shapes</name>
   <version>1.0.0</version>
-  <description>RViz plugins for the tuw_msgs</description>
+  <description>RViz2 displays for tuw_msgs: ShapeArray (tuw_object_msgs) and Graph (tuw_graph_msgs)</description>
   <maintainer email="markus.bader@tuwien.ac.at">markus</maintainer>
   <license>BSD-3-Clause</license>
+
+  <url type="repository">https://github.com/tuw-robotics/tuw_common</url>
+  <url type="bugtracker">https://github.com/tuw-robotics/tuw_common/issues</url>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
   <buildtool_depend>ament_cmake_python</buildtool_depend>

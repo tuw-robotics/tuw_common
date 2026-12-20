@@ -10,6 +10,9 @@
 
   <license>BSD-3-Clause</license>
 
+  <url type="repository">https://github.com/tuw-robotics/tuw_common</url>
+  <url type="bugtracker">https://github.com/tuw-robotics/tuw_common/issues</url>
+
   <author email="markus.bader@tuwien.ac.at">Markus Bader</author>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

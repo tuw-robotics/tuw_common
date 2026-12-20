@@ -3,12 +3,15 @@
 <package format="3">
   <name>tuw_nav_msgs</name>
   <version>1.0.0</version>
-  <description>The tuw_nav_msgs package</description>
+  <description>Navigation and control messages: splines, route segments, controller state and drive commands</description>
 
   <maintainer email="markus.bader@tuwien.ac.at">Markus Bader</maintainer>
 
 
   <license>BSD-3-Clause</license>
+
+  <url type="repository">https://github.com/tuw-robotics/tuw_common</url>
+  <url type="bugtracker">https://github.com/tuw-robotics/tuw_common/issues</url>
 
   <author email="george.todoran@tuwien.ac.at">George Todoran</author>
   <author email="markus.bader@tuwien.ac.at">Markus Bader</author>
