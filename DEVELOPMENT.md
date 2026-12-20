@@ -75,44 +75,31 @@ Not copied: 3 commits of `tuw_msgs` `ros2-devel` that are not in `ros2` (`66688a
 renamed, `d31cbd3` optional supportpoints): new messages `Line2d`, `Line2dWithCovariance`,
 `Line2dWithCovarianceArray` and a changed `LineSegment.msg`. They merge without conflicts.
 
-## Release readiness for lyrical (checked 2026-12-20)
+## Release readiness for lyrical
 
-Checked on `lyrical-devel` at `444cf2d` in a clean workspace with only `/opt/ros/lyrical` sourced.
+First check on 2026-12-20 (`444cf2d`), fixed the same day; state after the fixes (`f1171ff`), clean workspace with
+only `/opt/ros/lyrical` sourced:
 
 | Check | Result |
 |---|---|
-| rosdep | all 28 external dependencies resolve for lyrical (official rosdep sources) |
-| Build | 12 packages, clean |
-| Tests | 5458 tests, 33 failures (lint in `tuw_rviz_shapes`, see below) |
-| Downloads at build time | none |
-| Package names | unchanged, so dependent packages need no change |
+| bloom (`get_package_data`) | 13 packages, one version 1.0.0 |
+| rosdep | all dependencies resolve for lyrical (incl. `qt-base-dev`, `libqtcore`, `libqtwidgets`) |
+| Build | 13 packages, no warnings |
+| Tests | 5427 tests, 0 failures |
+| `tuw_rviz_shapes` | moc from Qt 6, no unresolved symbols, loads with `dlopen(RTLD_NOW)` |
+| CHANGELOG | entry `1.0.0 (2026-12-20)` in every package |
+| License | `BSD-3-Clause` in every `package.xml`, LICENSE file in every package |
 
-Blockers:
+Fixed: Qt6 with Qt5 fallback in `tuw_rviz_shapes`; metapackage `tuw_common`; license identifiers and LICENSE files;
+version 1.0.0 (above the released 0.1.4 / 0.2.6) with CHANGELOG entries (and three changelog headers that named the
+wrong package); `gtest_vendor` no longer a runtime dependency of `tuw_geometry`; `cmake_minimum_required` 3.10;
+sample `PublishGraph.py` rewritten for the current `tuw_graph_msgs/Graph` (the old one used `Vertex`, which no longer
+exists); URLs and descriptions in every `package.xml`.
 
-1. **Different versions**: `tuw_geometry` 0.1.4, the 10 `tuw_msgs` packages 0.2.6, `tuw_rviz_shapes` 0.0.2. bloom
-   aborts if the packages of one repository have different versions. 11 of the packages are released in lyrical
-   today (entries `tuw_geometry` and `tuw_msgs`), so the common version must be **above 0.2.6**, e.g. 1.0.0, and every
-   `CHANGELOG.rst` needs an entry for it.
-2. **`tuw_rviz_shapes` is Qt5**: `find_package(Qt5 ...)`, `<depend>qtbase5-dev</depend>`, moc from Qt 5.15. The plugin
-   links Qt6 through rviz and has 8 unresolved Qt5 symbols, so rviz on lyrical cannot load it (the build does not
-   fail, the buildfarm would release it broken). Needed: Qt6 for lyrical/rolling with Qt5 as fallback for
-   humble/jazzy (`find_package(Qt6 QUIET COMPONENTS Widgets)`, as in `marker_rviz` of tuw_marker).
-3. **Metapackage `tuw_common` is missing**: it should depend on all packages of the repository.
+Still open before the release:
 
-Release logistics: branch `lyrical` and tag `1.0.0` do not exist yet; `ros2-gbp/tuw_common-release` comes with
-ros2-gbp PR #1225; the bloom PR must remove the rosdistro entries `tuw_geometry` and `tuw_msgs` for lyrical, otherwise
-11 packages would be released from two repositories.
-
-Should fix:
-
-- `<license>BSD</license>` in 9 message packages is no SPDX identifier: use `BSD-3-Clause`. Only `tuw_geometry` has
-  its own LICENSE file, the message packages share `tuw_msgs/LICENSE`, `tuw_rviz_shapes` has none.
-- flake8: 32 failures in `tuw_rviz_shapes/samples/PublishGraph.py` (plus the CTest summary).
-- `tuw_geometry`: `gtest_vendor` is a `<depend>` but only needed for the tests, so it becomes a runtime dependency
-  of the Debian package.
-- The 10 message packages use a `cmake_minimum_required` that CMake reports as deprecated.
-- No package has `<url>` entries (repository, bugtracker); most descriptions are placeholders such as
-  "The tuw_geo_msgs package" (the README has better texts).
-
-Suggested order: Qt fix, metapackage, license identifiers → one version 1.0.0 with CHANGELOG entries → flake8 →
-branch `lyrical` and tag → bloom after PR #1225.
+- Branch `lyrical` (from `lyrical-devel`) and tag `1.0.0` on it.
+- `ros2-gbp/tuw_common-release` (ros2-gbp PR #1225).
+- bloom: `bloom-release --new-track --rosdistro lyrical --track lyrical tuw_common`; in the bloom PR remove the
+  rosdistro entries `tuw_geometry` and `tuw_msgs` for lyrical (otherwise 11 packages come from two repositories).
+- Not checked yet: humble, jazzy and rolling (Qt5 build path of `tuw_rviz_shapes` on humble/jazzy).
