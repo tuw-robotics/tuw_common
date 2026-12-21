@@ -16,14 +16,16 @@ ObjectWithCovariance[] objects                # detected objects (with covarianc
 string          sensor_type                      # Sensor / detector type, see example constants below.
 
 # object type constants
+string OBJECT_TYPE_NA = na
 string OBJECT_TYPE_PERSON = person
 string OBJECT_TYPE_OBSTACLE = obstacle
 string OBJECT_TYPE_TRAFFIC_CONE = traffic_cone
 string OBJECT_TYPE_DOOR = door
+string OBJECT_TYPE_SPHERE = sphere
 
 # sensor type constants
-string          SENSOR_TYPE_GENERIC_LASER_2D = laser2d
-string          SENSOR_TYPE_GENERIC_LASER_3D = laser3d
-string          SENSOR_TYPE_GENERIC_MONOCULAR_VISION = mono
-string          SENSOR_TYPE_GENERIC_STEREO_VISION = stereo
-string          SENSOR_TYPE_GENERIC_RGBD = rgbd
+string SENSOR_TYPE_GENERIC_LASER_2D = laser2d
+string SENSOR_TYPE_GENERIC_LASER_3D = laser3d
+string SENSOR_TYPE_GENERIC_MONOCULAR_VISION = mono
+string SENSOR_TYPE_GENERIC_STEREO_VISION = stereo
+string SENSOR_TYPE_GENERIC_RGBD = rgbd
