@@ -77,6 +77,9 @@ The packages were copied without git history from the former repositories (2026-
 | `tuw_msgs/` | [tuw_msgs](https://github.com/tuw-robotics/tuw_msgs) branch `ros2` | `ff4d1fe` (2026-11-19), released 0.2.6 plus dependency fixes |
 | `tuw_rviz/` | [tuw_robotics](https://github.com/tuw-robotics/tuw_robotics) branch `lyrical-devel`, folder `tuw_rviz/` | `805a718` (2026-12-20), package `tuw_rviz_shapes`; removed from tuw_robotics |
 
+`tuw_rviz_shapes` and the new `tuw_rviz_objects` were merged into the package `tuw_rviz` (2026-12-21), so that rviz2
+lists all displays under one name. The libraries and display class names did not change.
+
 Not copied: 3 commits of `tuw_msgs` `ros2-devel` that are not in `ros2` (`66688af` line2 added, `a349b46` files
 renamed, `d31cbd3` optional supportpoints): new messages `Line2d`, `Line2dWithCovariance`,
 `Line2dWithCovarianceArray` and a changed `LineSegment.msg`. They merge without conflicts.
@@ -109,4 +112,4 @@ Still open before the release:
   rosdistro entries `tuw_geometry` and `tuw_msgs` for lyrical (otherwise 11 packages come from two repositories).
 - rolling: branch `rolling` has the same code as `lyrical`; bloom like lyrical with `--rosdistro rolling --track rolling`.
   Not yet built against rolling itself (only lyrical is installed here).
-- Not checked yet: humble and jazzy (Qt5 build path of `tuw_rviz_shapes`).
+- Not checked yet: humble and jazzy (Qt5 build path of `tuw_rviz`).

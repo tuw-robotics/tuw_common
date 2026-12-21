@@ -27,8 +27,7 @@ all other packages.
 | `tuw_object_map_msgs` | Maps of objects with geo points, GeoJSON export and the service `GetObjects` | tuw_msgs |
 | `tuw_object_msgs` | Objects, object detections, shapes (with covariance) and the service `GetShapeArray` | tuw_msgs |
 | `tuw_std_msgs` | Parameters (name/value) and the service `GetParameterFloat64` | tuw_msgs |
-| `tuw_rviz_shapes` | RViz2 displays `ShapeArray` (`tuw_object_msgs`) and `Graph` (`tuw_graph_msgs`) | tuw_robotics (`tuw_rviz/`) |
-| `tuw_rviz_objects` | RViz2 displays `ObjectDetection`, `ObjectStamped` and `ObjectWithCovarianceArray` (`tuw_object_msgs`), objects shown as axes | — |
+| `tuw_rviz` | RViz2 displays `ObjectDetection`, `ObjectStamped`, `ObjectWithCovarianceStamped`, `ObjectWithCovarianceArray` (objects as axes, shapes and ids) and `ShapeArray` (`tuw_object_msgs`), `Graph` (`tuw_graph_msgs`); former packages `tuw_rviz_shapes` and `tuw_rviz_objects` | tuw_robotics (`tuw_rviz/`) |
 
 ## License
 

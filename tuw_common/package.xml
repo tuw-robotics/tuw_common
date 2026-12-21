@@ -23,8 +23,7 @@
   <exec_depend>tuw_nav_msgs</exec_depend>
   <exec_depend>tuw_object_map_msgs</exec_depend>
   <exec_depend>tuw_object_msgs</exec_depend>
-  <exec_depend>tuw_rviz_objects</exec_depend>
-  <exec_depend>tuw_rviz_shapes</exec_depend>
+  <exec_depend>tuw_rviz</exec_depend>
   <exec_depend>tuw_std_msgs</exec_depend>
 
   <export>
