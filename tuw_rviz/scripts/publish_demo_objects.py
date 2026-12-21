@@ -8,10 +8,10 @@ Topics:
   object_cov_array  tuw_object_msgs/ObjectWithCovarianceArray  (frame map)
 and the tf map -> base_link.
 
-  ros2 launch tuw_rviz objects_demo.launch.py
+  ros2 launch tuw_rviz demo_objects.launch.py
 or
   ros2 run tuw_rviz publish_demo_objects.py
-  rviz2 -d $(ros2 pkg prefix tuw_rviz)/share/tuw_rviz/config/rviz/objects_demo.rviz
+  rviz2 -d $(ros2 pkg prefix tuw_rviz)/share/tuw_rviz/config/rviz/demo_objects.rviz
 """
 
 from math import cos, pi, sin

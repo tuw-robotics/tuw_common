@@ -6,7 +6,7 @@ The graph has six nodes and seven directed edges; each edge has a path through i
 It is published in the frame map, every 0.1 s while someone subscribes.
 Usage:
   ros2 run tuw_rviz publish_demo_graph.py
-  rviz2 -d $(ros2 pkg prefix tuw_rviz)/share/tuw_rviz/config/rviz/graph_demo.rviz
+  rviz2 -d $(ros2 pkg prefix tuw_rviz)/share/tuw_rviz/config/rviz/demo_graph.rviz
 """
 
 from geometry_msgs.msg import Pose

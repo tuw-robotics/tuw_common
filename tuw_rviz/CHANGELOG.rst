@@ -7,8 +7,9 @@ Forthcoming
 * tuw_rviz_shapes and tuw_rviz_objects merged into one package tuw_rviz, so rviz2 lists all displays under "tuw_rviz";
   the libraries tuw_rviz_shapes and tuw_rviz_objects and the display class names are unchanged
 * object displays (library tuw_rviz_objects): ObjectDetection, ObjectStamped, ObjectWithCovarianceStamped and
-  ObjectWithCovarianceArray as axes, shapes and ids, option Show As; demo objects_demo.launch.py
-* graph demo renamed to graph_demo.launch.py, demo rviz config of the objects to objects_demo.rviz
+  ObjectWithCovarianceArray as axes, shapes and ids, option Show As; demo demo_objects.launch.py
+* demos named demo_<name>: launch/demo_graph.launch.py (former demo.launch.py of tuw_rviz_shapes) and
+  launch/demo_objects.launch.py, rviz configs config/rviz/demo_graph.rviz and config/rviz/demo_objects.rviz
 * Contributors: Markus Bader
 
 The entries below are from the former package tuw_rviz_shapes.

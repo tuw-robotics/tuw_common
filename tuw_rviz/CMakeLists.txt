@@ -101,7 +101,7 @@ install(DIRECTORY icons config launch
   DESTINATION share/${PROJECT_NAME}
 )
 
-# demos: ros2 launch tuw_rviz objects_demo.launch.py, ros2 launch tuw_rviz graph_demo.launch.py
+# demos: ros2 launch tuw_rviz demo_objects.launch.py, ros2 launch tuw_rviz demo_graph.launch.py
 install(PROGRAMS scripts/publish_demo_objects.py scripts/publish_demo_graph.py
   DESTINATION lib/${PROJECT_NAME}
 )

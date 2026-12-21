@@ -2,11 +2,11 @@
 Demo of the RViz2 display Graph: starts the demo node publish_demo_graph.py and rviz2.
 
 publish_demo_graph.py publishes a tuw_graph_msgs/Graph on the topic graph (frame map),
-rviz2 shows it with the config config/rviz/graph_demo.rviz (display tuw_graph/Graph).
+rviz2 shows it with the config config/rviz/demo_graph.rviz (display tuw_graph/Graph).
 
 Usage:
-ros2 launch tuw_rviz graph_demo.launch.py
-ros2 launch tuw_rviz graph_demo.launch.py rviz:=false   # only the demo node
+ros2 launch tuw_rviz demo_graph.launch.py
+ros2 launch tuw_rviz demo_graph.launch.py rviz:=false   # only the demo node
 """
 
 import os
@@ -21,7 +21,7 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     rviz_config = os.path.join(
-        get_package_share_directory('tuw_rviz'), 'config', 'rviz', 'graph_demo.rviz')
+        get_package_share_directory('tuw_rviz'), 'config', 'rviz', 'demo_graph.rviz')
 
     return LaunchDescription([
         DeclareLaunchArgument('rviz', default_value='true', description='start rviz2'),

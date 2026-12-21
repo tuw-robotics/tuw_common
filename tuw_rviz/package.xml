@@ -29,7 +29,7 @@
   <exec_depend>libqtcore</exec_depend>
   <exec_depend>libqtwidgets</exec_depend>
 
-  <!-- demos: scripts/publish_demo_*.py and launch/*_demo.launch.py -->
+  <!-- demos: scripts/publish_demo_*.py and launch/demo_*.launch.py -->
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>

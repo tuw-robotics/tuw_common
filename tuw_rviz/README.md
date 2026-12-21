@@ -61,11 +61,11 @@ An unset orientation (all quaternion components zero) is shown as identity.
 `scripts/publish_demo_objects.py` publishes demo messages on `object_detection` (`ObjectDetection`, frame `base_link`),
 `object_stamped` (`ObjectStamped`, frame `base_link`),
 `object_cov_stamped` (`ObjectWithCovarianceStamped`, frame `map`) and `object_cov_array` (`ObjectWithCovarianceArray`, frame `map`)
-and the tf `map -> base_link`. The launch file starts it together with rviz2 and `config/rviz/objects_demo.rviz`.
+and the tf `map -> base_link`. The launch file starts it together with rviz2 and `config/rviz/demo_objects.rviz`.
 
 ```bash
-ros2 launch tuw_rviz objects_demo.launch.py
-ros2 launch tuw_rviz objects_demo.launch.py rviz:=false   # only the demo node
+ros2 launch tuw_rviz demo_objects.launch.py
+ros2 launch tuw_rviz demo_objects.launch.py rviz:=false   # only the demo node
 ```
 
 Test messages:
@@ -85,9 +85,9 @@ ros2 topic pub -r 1 /object tuw_object_msgs/msg/ObjectStamped \
 ### Demo
 
 ```bash
-ros2 launch tuw_rviz graph_demo.launch.py
+ros2 launch tuw_rviz demo_graph.launch.py
 ```
 
 Starts the demo node [`publish_demo_graph.py`](scripts/publish_demo_graph.py), which publishes a graph with six nodes
-and seven edges on `/graph`, and rviz2 with [`graph_demo.rviz`](config/rviz/graph_demo.rviz), which shows it with the
+and seven edges on `/graph`, and rviz2 with [`demo_graph.rviz`](config/rviz/demo_graph.rviz), which shows it with the
 `Graph` display.

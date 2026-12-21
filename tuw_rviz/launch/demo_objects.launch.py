@@ -3,11 +3,11 @@ Demo of the object displays (tuw_rviz_objects/...): starts the demo node publish
 
 publish_demo_objects.py publishes tuw_object_msgs on object_detection, object_stamped, object_cov_stamped
 and object_cov_array
-and the tf map -> base_link, rviz2 shows them with the config config/rviz/objects_demo.rviz.
+and the tf map -> base_link, rviz2 shows them with the config config/rviz/demo_objects.rviz.
 
 Usage:
-ros2 launch tuw_rviz objects_demo.launch.py
-ros2 launch tuw_rviz objects_demo.launch.py rviz:=false   # only the demo node
+ros2 launch tuw_rviz demo_objects.launch.py
+ros2 launch tuw_rviz demo_objects.launch.py rviz:=false   # only the demo node
 """
 
 import os
@@ -22,7 +22,7 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     rviz_config = os.path.join(
-        get_package_share_directory('tuw_rviz'), 'config', 'rviz', 'objects_demo.rviz')
+        get_package_share_directory('tuw_rviz'), 'config', 'rviz', 'demo_objects.rviz')
 
     return LaunchDescription([
         DeclareLaunchArgument('rviz', default_value='true', description='start rviz2'),
