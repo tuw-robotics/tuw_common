@@ -1,19 +1,19 @@
-# This expresses a object detection
-std_msgs/Header header                                 # timestamp in the header is the acquisition time and frame
+# Objects detected by one sensor or detector in one measurement.
+std_msgs/Header header                        # acquisition time and frame of the sensor, the object poses are in this frame
 
-float32 distance_min                          # distance minimum range value [m]
-float32 distance_max                          # distance maximum range value [m]
-float32 distance_max_id                       # distance maximum range value to detect id [m]
+float32 distance_min                          # minimum detection range [m]
+float32 distance_max                          # maximum detection range [m]
+float32 distance_max_id                       # maximum range up to which an id can be identified [m]
 
-geometry_msgs/Quaternion view_direction       # view direction
-float32 fov_horizontal                        # field of view horizontal [rad]
-float32 fov_vertical                          # field of view vertical [rad]
+geometry_msgs/Quaternion view_direction       # view direction of the sensor in the header frame (identity if the frame looks along x)
+float32 fov_horizontal                        # horizontal field of view [rad]
+float32 fov_vertical                          # vertical field of view [rad]
 
-string   type                                 # object type used (person, obstacle, ...)
+string   type                                 # detected object type, see OBJECT_TYPE_* below
 
-ObjectWithCovariance[] objects                # detected objects (with covariance)
+ObjectWithCovariance[] objects                # detected objects with covariance
 
-string          sensor_type                      # Sensor / detector type, see example constants below.
+string          sensor_type                   # sensor or detector type, see SENSOR_TYPE_* below
 
 # object type constants
 string OBJECT_TYPE_NA = na

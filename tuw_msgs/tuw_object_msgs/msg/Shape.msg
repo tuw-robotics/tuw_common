@@ -1,12 +1,14 @@
+# A geometric shape described by poses and parameters, e.g. a map object.
+# The poses are given in the frame of the enclosing message (e.g. ShapeArray).
 
-int64 id -1                                  # ID, -1 default
-uint32 shape 0                               # Geometric shape, 0 default
-uint32 type 0                                # Type, 0 default
-geometry_msgs/Pose[]          poses          # poses describing the shape
-tuw_std_msgs/ParameterArray[] params_poses   # parameters for each poses
-tuw_std_msgs/ParameterArray   params         # parameters for the shape
+int64 id -1                                  # id, -1 if not set
+uint32 shape 0                               # geometric shape, one of the SHAPE_* constants below
+uint32 type 0                                # semantic type, one of the TYPE_* constants below
+geometry_msgs/Pose[]          poses          # poses describing the shape (e.g. the corners of a polygon)
+tuw_std_msgs/ParameterArray[] params_poses   # parameters for each pose (same length as poses or empty)
+tuw_std_msgs/ParameterArray   params         # parameters for the whole shape
 
-
+# shape constants (not the same values as Object.SHAPE_*)
 uint32 SHAPE_NA = 0
 uint32 SHAPE_POINT = 1
 uint32 SHAPE_LINE = 2
@@ -15,6 +17,7 @@ uint32 SHAPE_CIRCLE = 4
 uint32 SHAPE_POLYGON = 5
 uint32 SHAPE_RECTANGLE = 6
 
+# type constants
 uint32 TYPE_NA = 0
 
 uint32 TYPE_MAP = 100            # map of shape rectangle, used to define a map frame
