@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Draws the class icons of tuw_rviz (16x16, drawn at 64x64 and scaled down) on the TU Wien logo, needs python3-pil.
+"""Draws the class icons of tuw_rviz (object displays, ShapeArray, Graph) on the TU Wien logo, needs python3-pil.
+
+Each icon is drawn at 64x64 and scaled down to 16x16.
 
   python3 scripts/make_icons.py icons/classes        # writes the icons and preview.png (8x, light and dark)
 """
@@ -87,6 +89,18 @@ def shape_array():
     return im
 
 
+def graph():
+    im, d = new()
+    nodes = [(12, 14), (52, 18), (20, 52), (50, 50)]
+    edges = [(0, 1), (0, 2), (1, 3), (2, 3), (0, 3)]
+    for a, b in edges:
+        d.line([nodes[a], nodes[b]], fill=(255, 140, 0, 255), width=5)
+    for x, y in nodes:
+        d.ellipse([x - 10, y - 10, x + 10, y + 10], fill=(255, 255, 255, 255))  # white ring
+        d.ellipse([x - 6, y - 6, x + 6, y + 6], fill=(220, 0, 0, 255))
+    return im
+
+
 def halo(big, px=4):
     """White outline of px pixels (at 64x64) around the symbol, so that it stands out on the TU logo."""
     a = big.getchannel('A').point(lambda v: 255 if v > 60 else 0).filter(ImageFilter.MaxFilter(2 * px + 1))
@@ -103,6 +117,7 @@ icons = {
     'ObjectWithCovarianceArray': (object_with_covariance_array, True),
     'ObjectDetection': (object_detection, True),
     'ShapeArray': (shape_array, False),
+    'Graph': (graph, False),
 }
 out = sys.argv[1]
 # background: the TU Wien logo tuw.png (16x16) next to this script in ../icons/classes
